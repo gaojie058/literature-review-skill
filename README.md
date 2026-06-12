@@ -29,11 +29,11 @@ git clone https://github.com/gaojie058/literature-review-skill.git ~/.claude/ski
 
 Then in Claude Code just ask for a literature review, e.g.:
 
-> 帮我找 NeurIPS 近两年的 agent benchmark 论文，整理成一个 HTML 文档
+> Find me agent benchmark papers from the last two NeurIPS conferences and organize them into an HTML document.
 
 > Survey the major retrieval-augmented generation benchmarks from the last two years as a document.
 
-Claude will load the skill automatically (it triggers on phrases like *literature review*, *survey of papers*, *文献综述*, *整理某会议近几年的论文*, *把这些论文做成 HTML 文档*). You can also restyle or extend an existing review with it.
+Claude will load the skill automatically (it triggers on phrases like *literature review*, *survey of papers*, *related work writeup*, *organize recent papers from a given conference*, *turn these papers into an HTML document*). You can also restyle or extend an existing review with it.
 
 ## Repository layout
 

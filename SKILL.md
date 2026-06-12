@@ -1,9 +1,9 @@
 ---
 name: literature-review
-description: "Research a topic and produce a rigorous, document-style HTML literature review — web-search for papers across venues/years, verify each paper's venue and year against a primary source, then render a clean single-page HTML doc (sticky TOC, quick-look table, per-paper cards with venue/Oral-Spotlight-Poster tags, OpenReview/arXiv/GitHub links). Use when the user asks to survey / collect / summarize papers on a topic and wants a formatted document. Trigger phrases: literature review, lit review, survey of papers, 综述, 文献综述, 帮我找…论文/benchmark并整理成文档, 把这些论文做成网页/HTML文档, paper survey, related work writeup, 整理某会议近几年的论文. Also use to restyle or extend an existing review doc (add entries, change to Nature/journal styling, group by theme vs year)."
+description: "Research a topic and produce a rigorous, document-style HTML literature review — web-search for papers across venues/years, verify each paper's venue and year against a primary source, then render a clean single-page HTML doc (sticky TOC, quick-look table, per-paper cards with venue/Oral-Spotlight-Poster tags, OpenReview/arXiv/GitHub links). Use when the user asks to survey / collect / summarize papers on a topic and wants a formatted document. Trigger phrases: literature review, lit review, survey of papers, find papers/benchmarks on a topic and organize them into a document, turn these papers into a web page / HTML document, paper survey, related work writeup, organize recent papers from a given conference. Also use to restyle or extend an existing review doc (add entries, change to Nature/journal styling, group by theme vs year)."
 ---
 
-# Literature Review · 文献综述文档生成
+# Literature Review
 
 Turn a research topic into a **rigorous, document-style single-page HTML literature review**. The deliverable looks like a clean journal/brief: title block, sticky table of contents, a quick-look table, and one card per paper with venue tag, one-paragraph summary, and primary-source links.
 
