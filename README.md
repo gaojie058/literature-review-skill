@@ -2,17 +2,17 @@
 
 A [Claude Code](https://claude.com/claude-code) **skill** that turns a research topic into a rigorous, document-style HTML literature review.
 
-Given a topic (or a venue + recent years), it fans out web searches for papers, **verifies each paper's venue and year against a primary source** (OpenReview / the official conference page), and renders a clean single-page HTML document: sticky table of contents, a quick-look table, an optional statistics bar chart with a trend summary, and one card per paper with venue/Oral-Spotlight-Poster tags and OpenReview / arXiv / GitHub links.
+### ▶ [**View the live demo report**](https://raw.githack.com/gaojie058/literature-review-skill/main/examples/iclr_benchmarks.html) &nbsp;·&nbsp; a survey of ICLR 2024–2026 benchmark papers
+
+[![Scrolling preview of the generated ICLR benchmark survey](docs/preview.gif)](https://raw.githack.com/gaojie058/literature-review-skill/main/examples/iclr_benchmarks.html)
+
+<sub>↑ Click the preview to open the full interactive report ([`examples/iclr_benchmarks.html`](examples/iclr_benchmarks.html)). It shows the full layout: title block, sticky TOC, quick-look three-line table, a "Field trends" section (pure-CSS bar chart + by-year/by-type stat strip + trend summary), per-paper cards, and a sources-and-notes footer.</sub>
+
+---
+
+Given a topic (or a venue + recent years), the skill fans out web searches for papers, **verifies each paper's venue and year against a primary source** (OpenReview / the official conference page), and renders a clean single-page HTML document: sticky table of contents, a quick-look table, an optional statistics bar chart with a trend summary, and one card per paper with venue/Oral-Spotlight-Poster tags and OpenReview / arXiv / GitHub links.
 
 The whole point of the skill is **traceability**: every entry is checked, anything uncertain is flagged rather than guessed, and the footer carries an honesty note.
-
-## Example output
-
-![Scrolling preview of the generated ICLR benchmark survey](docs/preview.gif)
-
-See [`examples/iclr_benchmarks.html`](examples/iclr_benchmarks.html) — a survey of ICLR 2024–2026 benchmark papers. Clone and open it in a browser, or [view it via raw.githack](https://raw.githack.com/gaojie058/literature-review-skill/main/examples/iclr_benchmarks.html).
-
-It demonstrates the full layout: title block, sticky TOC, quick-look three-line table, a "Field trends" section (pure-CSS bar chart + by-year/by-type stat strip + a short trend summary), per-paper cards, and a sources-and-notes footer.
 
 ## What it produces
 
