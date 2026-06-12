@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICLR Benchmark Papers — A Brief Survey (2024–2026)</title>
+<style>
+  :root{
+    --ink:#0a0a0a; --body:#222; --muted:#6c6c6c; --line:#e2e2e2; --rule:#111; --bg:#ffffff;
+    --link:#0b63c4; --link-soft:#eaf1fb;
+    --tag:#f2f3f5; --tag-ink:#3a4654;
+    --green:#0a7a47; --green-soft:#e7f2ec;
+    --oral:#b3261e; --oral-soft:#fdecea;
+    --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    --serif:Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:#f2f3f4; color:var(--body);
+    font-family:var(--serif); line-height:1.64; font-size:17px;
+  }
+  .wrap{max-width:1080px; margin:0 auto; background:var(--bg); padding:0 40px; box-shadow:0 1px 4px rgba(0,0,0,.05)}
+  @media (max-width:900px){ .wrap{padding:0 22px} }
+
+  /* ---- Nature-style top accent bar ---- */
+  .topbar{height:6px; background:#000; margin:0 -40px}
+  @media (max-width:900px){ .topbar{margin:0 -22px} }
+
+  /* Title block */
+  header.doc{ border-bottom:2px solid var(--rule); padding:48px 0 30px; margin-bottom:8px; }
+  .eyebrow{font-family:var(--sans); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#111; font-weight:700; margin-bottom:14px}
+  header.doc h1{font-family:var(--serif); font-size:38px; line-height:1.22; margin:0 0 14px; font-weight:600; letter-spacing:-.01em; color:var(--ink)}
+  header.doc .sub{font-family:var(--serif); font-size:18px; color:#444; margin:0; max-width:780px; line-height:1.6}
+  .meta-row{margin-top:22px; font-size:13px; color:var(--muted); font-family:var(--sans); display:flex; gap:24px; flex-wrap:wrap}
+  .meta-row b{color:#111; font-weight:700}
+
+  /* Layout with sticky TOC */
+  .layout{display:grid; grid-template-columns:226px 1fr; gap:48px; align-items:start; padding-top:28px}
+  nav.toc{position:sticky; top:24px; font-family:var(--sans); font-size:14px}
+  nav.toc h4{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0 0 12px; font-weight:700}
+  nav.toc a{display:block; color:#222; text-decoration:none; padding:5px 0 5px 12px; border-left:2px solid var(--line); transition:.15s; line-height:1.45}
+  nav.toc a:hover{border-left-color:var(--link); color:var(--link)}
+  nav.toc a.sub{padding-left:26px; font-size:13px; color:var(--muted)}
+  main{min-width:0}
+
+  /* Sections */
+  section{margin-bottom:52px; scroll-margin-top:24px}
+  h2.year{font-family:var(--sans); font-size:24px; margin:0 0 6px; padding-bottom:10px; border-bottom:2px solid var(--rule); display:flex; align-items:baseline; gap:14px; font-weight:700; letter-spacing:-.01em; color:var(--ink)}
+  h2.year .n{font-family:var(--sans); color:var(--muted); font-size:18px; font-weight:400}
+  .year-note{color:var(--muted); font-size:15px; margin:0 0 26px; font-family:var(--sans)}
+  .lead{font-size:18px; line-height:1.7; color:#2a2a2a}
+  .lead p{margin:0 0 14px}
+  .lead b{color:#111}
+
+  /* Cards */
+  .card{ background:#fff; border:1px solid var(--line); border-radius:4px; padding:22px 24px; margin-bottom:16px; }
+  .card h3{font-family:var(--serif); margin:0 0 4px; font-size:20px; font-weight:600; letter-spacing:-.01em; color:var(--ink)}
+  .card .org{font-family:var(--sans); font-size:13px; color:var(--muted); margin:0 0 12px}
+  .card p.desc{margin:0 0 14px; font-size:16px; color:#2c2c2c}
+  .tags{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px}
+  .tag{font-family:var(--sans); font-size:11px; font-weight:700; letter-spacing:.03em; padding:2px 9px; border-radius:3px; background:var(--tag); color:var(--tag-ink); text-transform:uppercase}
+  .tag.oral{background:var(--oral-soft); color:var(--oral)}
+  .tag.spot{background:var(--green-soft); color:var(--green)}
+  .tag.cat{background:#fff; border:1px solid var(--line); color:var(--muted); text-transform:none; font-weight:400}
+  .tag.cite{background:#eef1f4; color:#2f3b4a; font-weight:700; letter-spacing:0; text-transform:none}
+  .tag.hot{background:#fff3e0; color:#b5651d; border:1px solid #f0d6b0}
+  table.index td.ct{font-variant-numeric:tabular-nums; white-space:nowrap; color:#222; font-weight:700; text-align:right}
+  table.index th.ct{text-align:right}
+  .links{display:flex; gap:8px; flex-wrap:wrap}
+  .links a{
+    font-family:var(--sans); font-size:12.5px; text-decoration:none; color:var(--link);
+    border:1px solid var(--link-soft); background:var(--link-soft); padding:4px 11px; border-radius:3px; transition:.15s;
+  }
+  .links a:hover{background:var(--link); color:#fff; border-color:var(--link)}
+
+  /* index table (Nature three-line style) */
+  table.index{width:100%; border-collapse:collapse; font-family:var(--sans); font-size:14px; margin-top:8px}
+  table.index th,table.index td{text-align:left; padding:9px 10px; vertical-align:top}
+  table.index th{font-size:12px; letter-spacing:.04em; color:#111; font-weight:700; border-top:2px solid var(--rule); border-bottom:1px solid var(--rule)}
+  table.index td{border-bottom:1px solid var(--line); color:#333}
+  table.index tr:last-child td{border-bottom:2px solid var(--rule)}
+  table.index td.nm{font-weight:700; white-space:nowrap; color:#111}
+  table.index td.yr{color:#555; white-space:nowrap}
+
+  /* bar chart */
+  figure.chart{margin:6px 0 22px}
+  figure.chart figcaption{font-family:var(--sans); font-size:13px; color:#333; margin-bottom:16px; line-height:1.5}
+  figure.chart figcaption b{color:#111}
+  .bars{font-family:var(--sans); display:flex; flex-direction:column; gap:11px}
+  .bar-row{display:grid; grid-template-columns:210px 1fr; align-items:center; gap:14px}
+  .bar-label{font-size:13.5px; color:#222; text-align:right; line-height:1.3}
+  .bar-track{display:flex; align-items:center; gap:9px}
+  .bar-fill{height:22px; background:var(--link); border-radius:2px; min-width:3px; transition:width .4s}
+  .bar-val{font-size:13px; color:#444; font-weight:700}
+  .stat-strip{font-family:var(--sans); display:flex; gap:48px; flex-wrap:wrap; margin:8px 0 6px; font-size:13.5px}
+  .stat-strip .glabel{display:block; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:700; margin-bottom:9px}
+  .stat-strip .seg{display:inline-flex; align-items:center; gap:6px; margin-right:16px; color:#222}
+  .swatch{width:11px; height:11px; border-radius:2px; display:inline-block}
+  @media (max-width:820px){ .bar-row{grid-template-columns:150px 1fr} }
+
+  /* callout */
+  .callout{font-family:var(--sans); background:#f7f8f9; border:1px solid var(--line); border-left:4px solid #111; border-radius:3px; padding:16px 20px; font-size:14.5px; color:#333; margin:0 0 26px; line-height:1.6}
+  .callout b{color:#111}
+
+  footer.doc{font-family:var(--sans); border-top:2px solid var(--rule); margin-top:30px; padding:26px 0 64px; font-size:13px; color:var(--muted)}
+  footer.doc a{color:var(--link); text-decoration:none}
+  footer.doc ul{padding-left:18px; line-height:1.9}
+  footer.doc b{color:#111}
+
+  /* responsive */
+  @media (max-width:820px){
+    .layout{grid-template-columns:1fr}
+    nav.toc{position:static; margin-bottom:30px; border:1px solid var(--line); border-radius:4px; padding:18px; background:#fafafa}
+    header.doc h1{font-size:29px}
+  }
+  @media print{
+    body{background:#fff; font-size:12px} .wrap{box-shadow:none}
+    nav.toc{display:none}
+    .layout{grid-template-columns:1fr; gap:0}
+    .card{break-inside:avoid}
+    .links a{border:none; background:none; padding:0; color:#333}
+    .links a::after{content:" ↗"}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"></div>
+
+  <header class="doc">
+    <div class="eyebrow">Literature Brief · Benchmarks</div>
+    <h1>ICLR Benchmark Papers: A Brief Survey</h1>
+    <p class="sub">Representative benchmark and dataset papers from ICLR 2024, 2025, and 2026, spanning agents, code generation, reasoning, and multimodal understanding. Each entry links to its OpenReview, arXiv, and code repository for traceability.</p>
+    <div class="meta-row">
+      <span><b>Compiled</b> 2026-06-13</span>
+      <span><b>Venues</b> ICLR 2024 (Vienna) · ICLR 2025 · ICLR 2026</span>
+      <span><b>Entries</b> 17</span>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <nav class="toc">
+      <h4>Contents</h4>
+      <a href="#intro">Introduction</a>
+      <a href="#index">Quick-look table</a>
+      <a href="#trends">Field trends</a>
+      <a href="#impact">Impact (citations)</a>
+      <a href="#iclr2026">ICLR 2026</a>
+      <a href="#a-medagentgym" class="sub">MedAgentGym</a>
+      <a href="#a-webdevjudge" class="sub">WebDevJudge</a>
+      <a href="#a-webds" class="sub">WebDS</a>
+      <a href="#a-rhorizon" class="sub">R-Horizon</a>
+      <a href="#a-fingertip" class="sub">FingerTip 20K</a>
+      <a href="#iclr2025">ICLR 2025</a>
+      <a href="#a-livebench" class="sub">LiveBench</a>
+      <a href="#a-bigcodebench" class="sub">BigCodeBench</a>
+      <a href="#a-mlebench" class="sub">MLE-bench</a>
+      <a href="#a-wildbench" class="sub">WildBench</a>
+      <a href="#a-mmqa" class="sub">MMQA</a>
+      <a href="#a-cgbench" class="sub">CG-Bench</a>
+      <a href="#iclr2024">ICLR 2024</a>
+      <a href="#a-swebench" class="sub">SWE-bench</a>
+      <a href="#a-agentbench" class="sub">AgentBench</a>
+      <a href="#a-gaia" class="sub">GAIA</a>
+      <a href="#a-mathvista" class="sub">MathVista</a>
+      <a href="#a-webarena" class="sub">WebArena</a>
+      <a href="#a-toolllm" class="sub">ToolLLM</a>
+      <a href="#sources">Sources &amp; notes</a>
+    </nav>
+
+    <main>
+
+      <section id="intro">
+        <h2 class="year">Introduction</h2>
+        <div class="lead">
+          <p>Across the last three ICLR meetings (2024 / 2025 / 2026), benchmark and dataset papers have proliferated, reflecting a core question raised by the rapid growth of model capability: <b>how do we measure those capabilities reliably and free of contamination?</b> This work splits into three main threads:</p>
+          <p>① <b>Agents and tool use</b> — placing LLMs in interactive, realistic environments (the web, operating systems, ML engineering, real GitHub issues) to evaluate end-to-end task completion; ② <b>Code and reasoning</b> — measuring genuine reasoning with harder, fresher, harder-to-contaminate problems; ③ <b>Multimodal</b> — setting yardsticks for tasks that fuse perception and reasoning, such as visual math and long-video understanding.</p>
+        </div>
+        <div class="callout">
+          <b>Scope:</b> This brief focuses on the three best-documented meetings (ICLR 2024 / 2025 / 2026). Every entry's venue and presentation type (Oral / Spotlight / Poster) has been checked; older or attribution-uncertain work is excluded to keep the list traceable. ICLR 2026 entries were verified one by one against their OpenReview forum pages (decisions released January 2026).
+        </div>
+      </section>
+
+      <section id="index">
+        <h2 class="year">Quick-look table</h2>
+        <table class="index">
+          <thead>
+            <tr><th>Name</th><th>Year / Type</th><th>Direction</th><th class="ct">Cites</th><th>One line</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="nm">MedAgentGym</td><td class="yr">2026 · Oral</td><td>Biomedical code agent</td><td class="ct">6</td><td>Executable environment of 72K tasks to train and evaluate code-centric medical reasoning agents</td></tr>
+            <tr><td class="nm">WebDevJudge</td><td class="yr">2026 · Oral</td><td>LLM-as-judge / web</td><td class="ct">8</td><td>Stress-tests the reliability of (M)LLM-as-judge on open-ended web development</td></tr>
+            <tr><td class="nm">WebDS</td><td class="yr">2026</td><td>Web data-science agent</td><td class="ct">1</td><td>End-to-end web data-science benchmark over 29 sites and 870 tasks</td></tr>
+            <tr><td class="nm">R-Horizon</td><td class="yr">2026</td><td>Long-horizon reasoning</td><td class="ct">5</td><td>Composes queries to probe the breadth and depth limits of reasoning models</td></tr>
+            <tr><td class="nm">FingerTip 20K</td><td class="yr">2026</td><td>Mobile GUI agent</td><td class="ct">14</td><td>20K real demonstrations for proactive, personalized phone agents</td></tr>
+            <tr><td class="nm">LiveBench</td><td class="yr">2025 · Spotlight</td><td>Contamination-limited</td><td class="ct">156</td><td>Monthly-refreshed, objectively auto-scored general LLM benchmark</td></tr>
+            <tr><td class="nm">BigCodeBench</td><td class="yr">2025</td><td>Code generation</td><td class="ct">536</td><td>Code generation with complex instructions and many library function calls</td></tr>
+            <tr><td class="nm">MLE-bench</td><td class="yr">2025 · Oral</td><td>ML-engineering agent</td><td class="ct">255</td><td>75 Kaggle competitions probing end-to-end ML engineering by agents</td></tr>
+            <tr><td class="nm">WildBench</td><td class="yr">2025 · Spotlight</td><td>Real-user preference</td><td class="ct">214</td><td>1,024 hard tasks filtered from a million real conversations, auto-scored</td></tr>
+            <tr><td class="nm">MMQA</td><td class="yr">2025 · Oral</td><td>Table reasoning</td><td class="ct">—</td><td>Multi-table, multi-hop structured question-answering dataset</td></tr>
+            <tr><td class="nm">CG-Bench</td><td class="yr">2025</td><td>Long-video QA</td><td class="ct">65</td><td>Clue-grounded question answering for long-video understanding</td></tr>
+            <tr><td class="nm">SWE-bench</td><td class="yr">2024 · Oral</td><td>SW-engineering agent</td><td class="ct">2,532</td><td>Uses real GitHub issues to test whether models can fix code</td></tr>
+            <tr><td class="nm">AgentBench</td><td class="yr">2024</td><td>General agent</td><td class="ct">924</td><td>Eight environments to systematically evaluate LLM-as-Agent</td></tr>
+            <tr><td class="nm">GAIA</td><td class="yr">2024</td><td>General assistant</td><td class="ct">863</td><td>Tasks easy for humans, hard for AI (reasoning + tools + multimodal)</td></tr>
+            <tr><td class="nm">MathVista</td><td class="yr">2024 · Oral</td><td>Visual math reasoning</td><td class="ct">1,632</td><td>6,141 problems on mathematical reasoning in visual contexts</td></tr>
+            <tr><td class="nm">WebArena</td><td class="yr">2024</td><td>Web agent</td><td class="ct">1,446</td><td>Execution environment of four reproducible, fully functional websites</td></tr>
+            <tr><td class="nm">ToolLLM</td><td class="yr">2024 · Spotlight</td><td>Tool / API use</td><td class="ct">1,693</td><td>Tool-use framework and benchmark spanning 16,000+ real-world APIs</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ============ TRENDS ============ -->
+      <section id="trends">
+        <h2 class="year">Field trends</h2>
+        <p class="year-note">Distribution of all 17 entries by primary evaluation target, and how the volume shifts by year.</p>
+
+        <figure class="chart">
+          <figcaption><b>Figure 1 | Distribution of entries by research direction (n = 17).</b> Each benchmark is assigned to its single most central evaluation target; "Agents &amp; tool use" already accounts for more than half.</figcaption>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-label">Agents &amp; tool use</span><div class="bar-track"><div class="bar-fill" style="width:88%"></div><span class="bar-val">9</span></div></div>
+            <div class="bar-row"><span class="bar-label">Eval methodology / LLM-judge</span><div class="bar-track"><div class="bar-fill" style="width:29%"></div><span class="bar-val">3</span></div></div>
+            <div class="bar-row"><span class="bar-label">Reasoning</span><div class="bar-track"><div class="bar-fill" style="width:20%"></div><span class="bar-val">2</span></div></div>
+            <div class="bar-row"><span class="bar-label">Multimodal</span><div class="bar-track"><div class="bar-fill" style="width:20%"></div><span class="bar-val">2</span></div></div>
+            <div class="bar-row"><span class="bar-label">Code generation</span><div class="bar-track"><div class="bar-fill" style="width:10%"></div><span class="bar-val">1</span></div></div>
+          </div>
+        </figure>
+
+        <div class="stat-strip">
+          <div>
+            <span class="glabel">By year</span>
+            <span class="seg"><span class="swatch" style="background:var(--link)"></span>2024 · 6</span>
+            <span class="seg"><span class="swatch" style="background:var(--link)"></span>2025 · 6</span>
+            <span class="seg"><span class="swatch" style="background:var(--link)"></span>2026 · 5</span>
+          </div>
+          <div>
+            <span class="glabel">By presentation type</span>
+            <span class="seg"><span class="swatch" style="background:var(--oral)"></span>Oral · 6</span>
+            <span class="seg"><span class="swatch" style="background:var(--green)"></span>Spotlight · 3</span>
+            <span class="seg"><span class="swatch" style="background:#9bb9dd"></span>Poster · 8</span>
+          </div>
+        </div>
+
+        <div class="lead">
+          <p><b>Summary.</b> Over three years, the center of gravity of ICLR benchmarks shifts steadily from "can the model answer the question" toward "can an agent actually finish the task in a real, executable, contamination-resistant environment" — and "is the evaluation itself reliable" becomes a first-class research question.</p>
+          <p>① <b>Agent evaluation moves from general to vertical and on-device.</b> In 2024 the work was still building general environments (WebArena, AgentBench, GAIA); by 2026 it has specialized into biomedical data science (MedAgentGym), mobile GUI (FingerTip 20K), and web data science (WebDS). Agents and tool use make up 9 of the 17 entries.</p>
+          <p>② <b>Grading shifts from "match the reference answer" to "did the task actually complete in the environment."</b> Executable sandboxes become standard (MedAgentGym's 72K verifiable tasks, MLE-bench, SWE-bench, WebDS), and real tasks remain hard for today's agents — on WebDS a SOTA browsing agent finishes only ~15% versus ~90% for humans.</p>
+          <p>③ <b>Evaluation methodology itself comes under scrutiny.</b> From resisting data contamination (LiveBench) and matching real-user distributions (WildBench) to directly questioning the reliability of LLM-as-judge on open-ended tasks (WebDevJudge).</p>
+          <p>④ <b>Reasoning benchmarks get longer and harder.</b> From single-step, immediate problems toward long-horizon and compositional difficulty (R-Horizon's query composition, MMQA's multi-table multi-hop), where even the strongest reasoning models degrade noticeably.</p>
+        </div>
+      </section>
+
+      <!-- ============ IMPACT ============ -->
+      <section id="impact">
+        <h2 class="year">Impact (citations)</h2>
+        <p class="year-note">Total citation counts per benchmark (source: Semantic Scholar, as of 2026-06-13). Bars are colored by year, which makes the dominant effect visible at a glance: <b>citations track paper age far more than intrinsic quality</b>, so cross-year comparison is not apples-to-apples.</p>
+
+        <figure class="chart">
+          <figcaption><b>Figure 2 | Total citations, ranked (n = 16; MMQA omitted — no arXiv record found).</b> Bar length is relative to the most-cited entry, <b>SWE-bench (2,532)</b>, which is by a wide margin the most influential benchmark in this set. The 2024 cohort dominates; 2025 and especially 2026 papers are only months old, so their counts are not yet meaningful.</figcaption>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-label">SWE-bench · 2024</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:#0b3d73"></div><span class="bar-val">2,532</span></div></div>
+            <div class="bar-row"><span class="bar-label">ToolLLM · 2024</span><div class="bar-track"><div class="bar-fill" style="width:67%;background:#0b3d73"></div><span class="bar-val">1,693</span></div></div>
+            <div class="bar-row"><span class="bar-label">MathVista · 2024</span><div class="bar-track"><div class="bar-fill" style="width:64%;background:#0b3d73"></div><span class="bar-val">1,632</span></div></div>
+            <div class="bar-row"><span class="bar-label">WebArena · 2024</span><div class="bar-track"><div class="bar-fill" style="width:57%;background:#0b3d73"></div><span class="bar-val">1,446</span></div></div>
+            <div class="bar-row"><span class="bar-label">AgentBench · 2024</span><div class="bar-track"><div class="bar-fill" style="width:36%;background:#0b3d73"></div><span class="bar-val">924</span></div></div>
+            <div class="bar-row"><span class="bar-label">GAIA · 2024</span><div class="bar-track"><div class="bar-fill" style="width:34%;background:#0b3d73"></div><span class="bar-val">863</span></div></div>
+            <div class="bar-row"><span class="bar-label">BigCodeBench · 2025</span><div class="bar-track"><div class="bar-fill" style="width:21%;background:#2f7ec4"></div><span class="bar-val">536</span></div></div>
+            <div class="bar-row"><span class="bar-label">MLE-bench · 2025</span><div class="bar-track"><div class="bar-fill" style="width:10%;background:#2f7ec4"></div><span class="bar-val">255</span></div></div>
+            <div class="bar-row"><span class="bar-label">WildBench · 2025</span><div class="bar-track"><div class="bar-fill" style="width:8.5%;background:#2f7ec4"></div><span class="bar-val">214</span></div></div>
+            <div class="bar-row"><span class="bar-label">LiveBench · 2025</span><div class="bar-track"><div class="bar-fill" style="width:6.2%;background:#2f7ec4"></div><span class="bar-val">156</span></div></div>
+            <div class="bar-row"><span class="bar-label">CG-Bench · 2025</span><div class="bar-track"><div class="bar-fill" style="width:2.6%;background:#2f7ec4"></div><span class="bar-val">65</span></div></div>
+            <div class="bar-row"><span class="bar-label">FingerTip 20K · 2026</span><div class="bar-track"><div class="bar-fill" style="width:0.6%;background:#9bc2e8"></div><span class="bar-val">14</span></div></div>
+            <div class="bar-row"><span class="bar-label">WebDevJudge · 2026</span><div class="bar-track"><div class="bar-fill" style="width:0.4%;background:#9bc2e8"></div><span class="bar-val">8</span></div></div>
+            <div class="bar-row"><span class="bar-label">MedAgentGym · 2026</span><div class="bar-track"><div class="bar-fill" style="width:0.3%;background:#9bc2e8"></div><span class="bar-val">6</span></div></div>
+            <div class="bar-row"><span class="bar-label">R-Horizon · 2026</span><div class="bar-track"><div class="bar-fill" style="width:0.25%;background:#9bc2e8"></div><span class="bar-val">5</span></div></div>
+            <div class="bar-row"><span class="bar-label">WebDS · 2026</span><div class="bar-track"><div class="bar-fill" style="width:0.15%;background:#9bc2e8"></div><span class="bar-val">1</span></div></div>
+          </div>
+        </figure>
+
+        <div class="stat-strip">
+          <div>
+            <span class="glabel">Bar color = year</span>
+            <span class="seg"><span class="swatch" style="background:#0b3d73"></span>2024</span>
+            <span class="seg"><span class="swatch" style="background:#2f7ec4"></span>2025</span>
+            <span class="seg"><span class="swatch" style="background:#9bc2e8"></span>2026</span>
+          </div>
+        </div>
+
+        <div class="callout">
+          <b>Reading impact fairly.</b> Raw totals favor older papers, so the better question is "who leads its own cohort." By that measure the standout of each year is <b>SWE-bench (2,532 cites, 409 influential)</b> for 2024, <b>BigCodeBench (536 / 62)</b> for 2025, and <b>FingerTip 20K (14 / 2)</b> for 2026 — though after only a few months the 2026 counts are too early to separate. "Influential" here is Semantic Scholar's <i>influential-citation</i> count (citations where the paper is used substantively, not just listed); among the 2024 set, SWE-bench (409), ToolLLM (242), and MathVista (216) lead on that sharper signal too. Cards below are tagged <span class="tag hot" style="display:inline">High impact</span> when total citations exceed 1,000.
+        </div>
+      </section>
+
+      <!-- ============ ICLR 2026 ============ -->
+      <section id="iclr2026">
+        <h2 class="year"><span class="n">2026</span> ICLR 2026</h2>
+        <p class="year-note">Themes: placing agents inside real tool chains (web, phone, biomedical data science), and setting new yardsticks for "is evaluation reliable" and "how far can reasoning go."</p>
+
+        <div class="card" id="a-medagentgym">
+          <h3>MedAgentGym: A Scalable Agentic Training Environment for Code-Centric Reasoning in Biomedical Data Science</h3>
+          <p class="org">Emory University et al. — Xu et al.</p>
+          <div class="tags">
+            <span class="tag oral">Oral</span>
+            <span class="tag cat">Biomedical code agent</span>
+            <span class="tag cite">6 cites</span>
+          </div>
+          <p class="desc">An executable, interactive environment for training and evaluating agents on biomedical data science: 72,413 task instances spanning 129 categories across 12 realistic settings, each wrapped in a sandbox with a verifiable ground truth. Evaluating 29 LLMs reveals a large commercial-vs-open-source gap, and the resulting Med-Copilot, trained with reinforcement learning, improves substantially. A representative benchmark for "can models really do medical data science."</p>
+          <div class="links">
+            <a href="https://openreview.net/forum?id=jHDZEUgS4r">OpenReview</a>
+            <a href="https://arxiv.org/abs/2506.04405">arXiv 2506.04405</a>
+          </div>
+        </div>
+
+        <div class="card" id="a-webdevjudge">
+          <h3>WebDevJudge: Evaluating (M)LLMs as Critiques for Web Development Quality</h3>
+          <div class="tags">
+            <span class="tag oral">Oral</span>
+            <span class="tag cat">LLM-as-judge / web</span>
+            <span class="tag cite">8 cites · 2 influential</span>
+          </div>
+          <p class="desc">Asks whether "LLM-as-judge" holds up on open-ended, dynamic-environment tasks. It builds human-labeled pairwise preferences over web implementations, paired with structured, query-grounded rubrics, and systematically evaluates three kinds of judges: LLMs, MLLMs, and agentic workflows. The conclusion: LLM judges are strong on well-defined tasks but remain clearly unreliable on open-ended web development with dynamic environments and complex interaction.</p>
+          <div class="links">
+            <a href="https://openreview.net/forum?id=CCSPm6V5EF">OpenReview</a>
+            <a href="https://arxiv.org/abs/2510.18560">arXiv 2510.18560</a>
+          </div>
+        </div>
+
+        <div class="card" id="a-webds">
+          <h3>WebDS: An End-to-End Benchmark for Web-based Data Science</h3>
+          <div class="tags">
+            <span class="tag">Poster</span>
+            <span class="tag cat">Web data-science agent</span>
+            <span class="tag cite">1 cite</span>
+          </div>
+          <p class="desc">The first end-to-end "web data science" benchmark, with 870 tasks across 29 real websites that require an agent to perform multi-step, heterogeneous-format tool operations from data acquisition and cleaning to analysis and insight. It offers both a live track (WebDS-live) and a reproducible dockerized track. Browser Use, which completes ~80% on Web Voyager, finishes only ~15% here versus ~90% for humans, highlighting a large gap.</p>
+          <div class="links">
+            <a href="https://openreview.net/forum?id=7cHhcrbr6x">OpenReview</a>
+            <a href="https://arxiv.org/abs/2508.01222">arXiv 2508.01222</a>
+          </div>
+        </div>
+
+        <div class="card" id="a-rhorizon">
+          <h3>R-Horizon: How Far Can Your Large Reasoning Model Really Go in Breadth and Depth?</h3>
+          <p class="org">Meituan LongCat et al. — Lu et al.</p>
+          <div class="tags">
+            <span class="tag">Poster</span>
+            <span class="tag cat">Long-horizon reasoning</span>
+            <span class="tag cite">5 cites</span>
+          </div>
+          <p class="desc">Notes that existing benchmarks mostly target single-step, immediate problems and struggle to measure long-horizon reasoning. R-HORIZON composes isolated problems into multi-step reasoning scenarios via query composition, building a benchmark over six datasets in math, code, and agent applications. Even the strongest reasoning models degrade markedly, while RL training with verifiable rewards on its data improves not only multi-step reasoning but also standard tasks (AIME2024 +7.5).</p>
+          <div class="links">
+            <a href="https://openreview.net/forum?id=rRB1bYErbL">OpenReview</a>
+            <a href="https://arxiv.org/abs/2510.08189">arXiv 2510.08189</a>
+            <a href="https://github.com/LuLuLuyi/R-HORIZON">GitHub</a>
+          </div>
+        </div>
+
+        <div class="card" id="a-fingertip">
+          <h3>FingerTip 20K: A Benchmark for Proactive and Personalized Mobile LLM Agents</h3>
+          <p class="org">Tsinghua (FIB Lab) et al. — Yang, Li et al.</p>
+          <div class="tags">
+            <span class="tag">Poster</span>
+            <span class="tag cat">Mobile GUI agent</span>
+            <span class="tag cite">14 cites · 2 influential</span>
+          </div>
+          <p class="desc">Collects 20K long-horizon, multi-step demonstrations of real users across multiple Android apps, annotated with context such as location, time, and user profile. The benchmark adds two new tracks: "proactively" suggesting tasks from the environment and prior intent, and "personalized" execution trajectories that follow user preferences. Current agents lag far behind humans, while models fine-tuned on the collected data make effective use of user information.</p>
+          <div class="links">
+            <a href="https://openreview.net/forum?id=n3iFV0gLMc">OpenReview</a>
+            <a href="https://arxiv.org/abs/2507.21071">arXiv 2507.21071</a>
+            <a href="https://github.com/tsinghua-fib-lab/FingerTip-20K">GitHub</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ICLR 2025 ============ -->
+      <section id="iclr2025">
+        <h2 class="year"><span class="n">2025</span> ICLR 2025</h2>
+        <p class="year-note">Themes: contamination-resistant evaluation, real engineering ability of agents, and real-user distributions.</p>
+
+        <div class="card" id="a-livebench">
+          <h3>LiveBench: A Challenging, Contamination-Limited LLM Benchmark</h3>
+          <p class="org">Abacus.AI · NYU · Nvidia et al. — White et al.</p>
+          <div class="tags">
+            <span class="tag spot">Spotlight</span>
+            <span class="tag cat">Contamination-limited / general</span>
+            <span class="tag cite">156 cites · 11 influential</span>
+          </div>
+          <p class="desc">To address contamination — models that "memorize the test set into their training data" — LiveBench continually generates questions from the latest sources (recent papers, news, datasets) and refreshes monthly, covering six categories (math, coding, reasoning, data analysis, instruction following, language comprehension), all scored automatically against objective ground truth to avoid the bias of LLM judges.</p>
+          <div class="links">
+            <a href="https://openreview.net/forum?id=sKYHBTAxVa">OpenReview</a>
+            <a href="https://arxiv.org/abs/2406.19314">arXiv 2406.19314</a>
+            <a href="https://github.com/LiveBench/LiveBench">GitHub</a>
+          </div>
+        </div>
+
+        <div class="card" id="a-bigcodebench">
+          <h3>BigCodeBench: Benchmarking Code Generation with Diverse Function Calls and Complex Instructions</h3>
+          <p class="org">BigCode project</p>
+          <div class="tags">
+            <span class="tag">Poster</span>
+            <span class="tag cat">Code generation</span>
+            <span class="tag cite">536 cites · 62 influential</span>
+          </div>
+          <p class="desc">Goes beyond the traditional "write a standalone function" setting, requiring models to follow complex natural-language instructions and compose function calls drawn from many third-party libraries. Evaluating 60 LLMs shows a top score of ~60%, far below the human 97%, indicating that models still fall well short at using function calls precisely.</p>
+          <div class="links">
+            <a href="https://openreview.net/forum?id=YrycTjllL0">OpenReview</a>
+            <a href="https://arxiv.org/abs/2406.15877">arXiv 2406.15877</a>
+            <a href="https://github.com/bigcode-project/bigcodebench">GitHub</a>
+          </div>
+        </div>
+
+        <div class="card" id="a-mlebench">
+          <h3>MLE-bench: Evaluating Machine Learning Agents on Machine Learning Engineering</h3>
+          <p class="org">OpenAI — Jun Shern Chan et al.</p>
+          <div class="tags">
+            <span class="tag oral">Oral</span>
+            <span class="tag cat">ML-engineering agent</span>
+            <span class="tag cite">255 cites · 36 influential</span>
+          </div>
+          <p class="desc">Curates 75 Kaggle ML-engineering competitions to test the end-to-end abilities of agents: handling data, training models, tuning, and submitting results. The best setup (o1-preview + AIDE scaffolding) reaches at least bronze-medal level in 16.9% of competitions, quantifying "can AI really do ML engineering."</p>
+          <div class="links">
+            <a href="https://openreview.net/forum?id=6s5uXNWGIh">OpenReview</a>
+            <a href="https://arxiv.org/abs/2410.07095">arXiv 2410.07095</a>
+            <a href="https://github.com/openai/mle-bench">GitHub</a>
+          </div>
+        </div>
+
+        <div class="card" id="a-wildbench">
+          <h3>WildBench: Benchmarking LLMs with Challenging Tasks from Real Users in the Wild</h3>
+          <p class="org">Allen Institute for AI (AI2)</p>
+          <div class="tags">
+            <span class="tag spot">Spotlight</span>
+            <span class="tag cat">Real-user preference</span>
+            <span class="tag cite">214 cites · 33 influential</span>
+          </div>
+          <p class="desc">Filters 1,024 challenging tasks from over a million real human-chatbot conversation logs and proposes two metrics, WB-Reward and WB-Score, computable by strong models (such as GPT-4-turbo), bringing evaluation closer to real-use distributions while correlating highly with human preference.</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2406.04770">arXiv 2406.04770</a>
+            <a href="https://github.com/allenai/WildBench">GitHub</a>
+          </div>
+        </div>
+
+        <div class="card" id="a-mmqa">
+          <h3>MMQA: Multi-table and Multi-hop Question Answering</h3>
+          <div class="tags">
+            <span class="tag oral">Oral</span>
+            <span class="tag cat">Table / structured reasoning</span>
+            <span class="tag cite">Citations n/a</span>
+          </div>
+          <p class="desc">A structured QA dataset for questions that span multiple tables and require multi-hop reasoning, addressing the limitation of prior table QA that mostly stays within a single table, to evaluate LLM understanding and reasoning in realistic database-like settings.</p>
+          <div class="links">
+            <a href="https://iclr.cc/virtual/2025/papers.html?search=MMQA">ICLR 2025</a>
+          </div>
+        </div>
+
+        <div class="card" id="a-cgbench">
+          <h3>CG-Bench: Clue-grounded Question Answering for Long Video Understanding</h3>
+          <div class="tags">
+            <span class="tag">Poster</span>
+            <span class="tag cat">Long video / multimodal</span>
+            <span class="tag cite">65 cites · 9 influential</span>
+          </div>
+          <p class="desc">For long-video understanding, it requires models not only to answer correctly but also to localize the "clue" segments that support the answer (clue-grounded), distinguishing genuine video understanding from guessing on priors. A representative benchmark for multimodal long-context evaluation.</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2412.12075">arXiv 2412.12075</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ICLR 2024 ============ -->
+      <section id="iclr2024">
+        <h2 class="year"><span class="n">2024</span> ICLR 2024</h2>
+        <p class="year-note">Theme: placing LLMs in realistic interactive environments, shifting from "answering questions" to "executing tasks."</p>
+
+        <div class="card" id="a-swebench">
+          <h3>SWE-bench: Can Language Models Resolve Real-World GitHub Issues?</h3>
+          <p class="org">Princeton University — Jimenez et al.</p>
+          <div class="tags">
+            <span class="tag oral">Oral</span>
+            <span class="tag cat">SW-engineering agent</span>
+            <span class="tag hot">High impact</span>
+            <span class="tag cite">2,532 cites · 409 influential</span>
+          </div>
+          <p class="desc">Collects issues and their fixing PRs from real open-source repositories; a model must locate and edit the correct files within the whole-codebase context and pass the unit tests. It is one of the most influential benchmarks for "coding agents" today and has spawned variants such as SWE-bench Verified and Lite.</p>
+          <div class="links">
+            <a href="https://openreview.net/forum?id=VTF8yNQM66">OpenReview</a>
+            <a href="https://arxiv.org/abs/2310.06770">arXiv 2310.06770</a>
+            <a href="https://github.com/SWE-bench/SWE-bench">GitHub</a>
+          </div>
+        </div>
+
+        <div class="card" id="a-agentbench">
+          <h3>AgentBench: Evaluating LLMs as Agents</h3>
+          <p class="org">Tsinghua (THUDM) et al. — Liu et al.</p>
+          <div class="tags">
+            <span class="tag">Poster</span>
+            <span class="tag cat">General agent</span>
+            <span class="tag cite">924 cites · 60 influential</span>
+          </div>
+          <p class="desc">Builds eight distinct environments (operating system, database, knowledge graph, card games, web browsing, and more) to systematically evaluate the reasoning and decision-making of LLM-as-Agent. Across 29 commercial and open-source models, it finds a clear gap between top commercial and open-source models, and identifies long-horizon reasoning, decision-making, and instruction following as the main bottlenecks to usable agents.</p>
+          <div class="links">
+            <a href="https://openreview.net/forum?id=zAdUB0aCTQ">OpenReview</a>
+            <a href="https://arxiv.org/abs/2308.03688">arXiv 2308.03688</a>
+            <a href="https://github.com/THUDM/AgentBench">GitHub</a>
+          </div>
+        </div>
+
+        <div class="card" id="a-gaia">
+          <h3>GAIA: A Benchmark for General AI Assistants</h3>
+          <p class="org">Meta · HuggingFace et al. — Mialon et al.</p>
+          <div class="tags">
+            <span class="tag">Poster</span>
+            <span class="tag cat">General assistant</span>
+            <span class="tag cite">863 cites · 160 influential</span>
+          </div>
+          <p class="desc">Poses 466 real questions that are "easy for humans, hard for AI," requiring a combination of basic abilities: reasoning, multimodal handling, web browsing, and tool use. Humans answer ~92% correctly while a plugin-equipped GPT-4 reaches only ~15%, underscoring the gap between general assistants and humans.</p>
+          <div class="links">
+            <a href="https://openreview.net/forum?id=fibxvahvs3">OpenReview</a>
+            <a href="https://arxiv.org/abs/2311.12983">arXiv 2311.12983</a>
+          </div>
+        </div>
+
+        <div class="card" id="a-mathvista">
+          <h3>MathVista: Evaluating Mathematical Reasoning of Foundation Models in Visual Contexts</h3>
+          <p class="org">UCLA · University of Washington · Microsoft — Lu et al.</p>
+          <div class="tags">
+            <span class="tag oral">Oral</span>
+            <span class="tag cat">Visual math reasoning</span>
+            <span class="tag hot">High impact</span>
+            <span class="tag cite">1,632 cites · 216 influential</span>
+          </div>
+          <p class="desc">Aggregates 28 existing multimodal datasets and 3 newly built ones into 6,141 problems, specifically measuring mathematical reasoning in visual contexts such as charts, geometry figures, and function plots. A standard for multimodal reasoning evaluation, it revealed a significant gap between the strongest models of the time and humans.</p>
+          <div class="links">
+            <a href="https://openreview.net/forum?id=KUNzEQMWU7">OpenReview</a>
+            <a href="https://arxiv.org/abs/2310.02255">arXiv 2310.02255</a>
+            <a href="https://github.com/lupantech/MathVista">GitHub</a>
+          </div>
+        </div>
+
+        <div class="card" id="a-webarena">
+          <h3>WebArena: A Realistic Web Environment for Building Autonomous Agents</h3>
+          <p class="org">Carnegie Mellon University — Zhou et al.</p>
+          <div class="tags">
+            <span class="tag">Poster</span>
+            <span class="tag cat">Web agent</span>
+            <span class="tag hot">High impact</span>
+            <span class="tag cite">1,446 cites · 189 influential</span>
+          </div>
+          <p class="desc">Builds a highly realistic and reproducible web environment with four fully functional websites — e-commerce, social forum, collaborative software development, and content management — letting language-driven agents execute end-to-end tasks, graded on whether the task is actually completed.</p>
+          <div class="links">
+            <a href="https://openreview.net/forum?id=oKn9c6ytLx">OpenReview</a>
+            <a href="https://arxiv.org/abs/2307.13854">arXiv 2307.13854</a>
+            <a href="https://github.com/web-arena-x/webarena">GitHub</a>
+          </div>
+        </div>
+
+        <div class="card" id="a-toolllm">
+          <h3>ToolLLM: Facilitating Large Language Models to Master 16000+ Real-World APIs</h3>
+          <p class="org">Tsinghua (OpenBMB) et al. — Qin et al.</p>
+          <div class="tags">
+            <span class="tag spot">Spotlight</span>
+            <span class="tag cat">Tool / API use</span>
+            <span class="tag hot">High impact</span>
+            <span class="tag cite">1,693 cites · 242 influential</span>
+          </div>
+          <p class="desc">Proposes a general tool-use framework covering data construction, model training, and evaluation, and automatically builds ToolBench, an instruction-tuning dataset spanning 16,000+ real-world APIs, with a companion evaluator ToolEval. A foundational benchmark for tool use and function calling.</p>
+          <div class="links">
+            <a href="https://openreview.net/forum?id=dHng2O0Jjr">OpenReview</a>
+            <a href="https://arxiv.org/abs/2307.16789">arXiv 2307.16789</a>
+            <a href="https://github.com/OpenBMB/ToolBench">GitHub</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="doc" id="sources">
+        <p><b>Sources &amp; notes</b></p>
+        <p>This document was compiled from web search. Venue and presentation type (Oral / Spotlight / Poster) were checked against OpenReview or the official iclr.cc pages. arXiv identifiers are preprints and may differ from the camera-ready version. A few entries (MMQA, CG-Bench, WildBench) lacked a stable OpenReview link and use an arXiv or conference page instead.</p>
+        <ul>
+          <li>ICLR 2024 proceedings: proceedings.iclr.cc/paper_files/paper/2024</li>
+          <li>ICLR 2025 proceedings: proceedings.iclr.cc/paper_files/paper/2025</li>
+          <li>ICLR 2026 proceedings / decisions: openreview.net/group?id=ICLR.cc/2026/Conference</li>
+          <li>Citation counts: Semantic Scholar Graph API (api.semanticscholar.org), retrieved 2026-06-13; "influential" = Semantic Scholar's influential-citation count</li>
+          <li>Per-entry original links are in the OpenReview / arXiv / GitHub buttons on each card</li>
+        </ul>
+        <p>Citation counts are a snapshot and rise over time; because they scale strongly with a paper's age, they are shown for reference rather than as a quality ranking across years. MMQA has no arXiv record and so has no citation figure.</p>
+        <p style="margin-top:18px">Compiled by Claude Code · 2026-06-13 · For literature reference only; consult the originals before citing.</p>
+      </footer>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>
