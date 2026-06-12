@@ -8,6 +8,8 @@ The whole point of the skill is **traceability**: every entry is checked, anythi
 
 ## Example output
 
+![Scrolling preview of the generated ICLR benchmark survey](docs/preview.gif)
+
 See [`examples/iclr_benchmarks.html`](examples/iclr_benchmarks.html) — a survey of ICLR 2024–2026 benchmark papers. Clone and open it in a browser, or [view it via raw.githack](https://raw.githack.com/gaojie058/literature-review-skill/main/examples/iclr_benchmarks.html).
 
 It demonstrates the full layout: title block, sticky TOC, quick-look three-line table, a "Field trends" section (pure-CSS bar chart + by-year/by-type stat strip + a short trend summary), per-paper cards, and a sources-and-notes footer.
