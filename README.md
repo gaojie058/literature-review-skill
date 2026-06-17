@@ -20,6 +20,7 @@ The whole point of the skill is **traceability**: every entry is checked, anythi
 - **Nature-flavored design** — Helvetica sans for headings/UI, Georgia serif for body prose; black/white with a single blue accent; three-line tables.
 - **Verified entries** — venue + presentation type checked against OpenReview or `iclr.cc` / `neurips.cc`; primary links captured.
 - **An optional statistics section** — a pure-CSS bar chart of counts by direction plus a stat strip, and a 3–4 bullet summary of where the field is moving.
+- **An optional per-card comment box** — a "My notes" panel beside every paper that auto-saves to `localStorage` (survives reloads) and exports all your notes as Markdown, so you can record your own thoughts while reading.
 
 ## Install
 

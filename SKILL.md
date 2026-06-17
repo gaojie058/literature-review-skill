@@ -50,6 +50,7 @@ For each candidate that will appear in the doc:
 - Per card: title, org/first-author, tags (type + category), one-paragraph summary written for a reader outside the subfield, and the verified links.
 - **Field trends section** (recommended for >~8 entries): a pure-CSS bar chart of counts by direction, a stat-strip of counts by year and by presentation type, and a 3–4 bullet prose summary of where the field is moving (cite specific benchmarks). Bar width = `count / maxCount * ~88%`. Every number must match the cards — recount after any add/remove, and reconcile the entry-count in the title block. No external chart libraries; keep it self-contained.
 - **Language**: write all prose and the scaffold labels (Contents / Introduction / Quick-look table / Field trends / Sources) in the user's language, and set `<html lang>` to match. Default to the language the user is writing in.
+- **Per-card comment box** (optional; include when the user wants to record their own thoughts per paper): the template ships a self-contained `<script>` + `<button id="note-export">` that injects a "My notes" textarea to the right of every `.card[id]`, auto-saves each note to `localStorage` (keyed by card id, so notes survive reloads and added entries), and exports all non-empty notes as a Markdown download. No external deps. Translate the UI strings to the doc's language, and tell the user notes live in that one browser — use Export to keep them portable. Keep the card layout flex-based so the note panel sits beside the content and collapses below it on narrow screens.
 - Keep it self-contained (inline CSS, no external deps), print-friendly, and responsive (TOC collapses on narrow screens).
 
 ### 5. Deliver
@@ -63,5 +64,5 @@ For each candidate that will appear in the doc:
 - **Regroup**: switch between by-year and by-theme without altering entry content.
 
 ## Files
-- `references/template.html` — full `<style>` design tokens + component HTML examples (title block, sticky TOC, quick-look three-line table, pure-CSS bar chart + stat-strip for the Field-trends section, paper card, tags, footer). The visual skeleton for every review.
+- `references/template.html` — full `<style>` design tokens + component HTML examples (title block, sticky TOC, quick-look three-line table, pure-CSS bar chart + stat-strip for the Field-trends section, paper card, tags, footer), plus an **optional per-card comment box** (`<script>` + export button at the end of `<body>`, with matching `.card-note` CSS). The visual skeleton for every review.
 - `references/search-and-verify.md` — concrete recipes: search query patterns, how to confirm venue/year/type from OpenReview & official pages, link-priority order, and the honesty-footer template.
