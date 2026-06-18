@@ -6,7 +6,7 @@ A [Claude Code](https://claude.com/claude-code) **skill** that turns a research 
 
 [![Scrolling preview of the generated ICLR benchmark survey](docs/preview.gif)](https://raw.githack.com/gaojie058/literature-review-skill/main/examples/iclr_benchmarks.html)
 
-<sub>↑ Click the preview to open the full interactive report ([`examples/iclr_benchmarks.html`](examples/iclr_benchmarks.html)). It shows the full layout: title block, sticky TOC, quick-look three-line table, a "Field trends" section (pure-CSS bar chart + by-year/by-type stat strip + trend summary), per-paper cards, and a sources-and-notes footer.</sub>
+<sub>↑ Click the preview to open the full interactive report ([`examples/iclr_benchmarks.html`](examples/iclr_benchmarks.html)). It shows the full layout: title block, sticky TOC, quick-look three-line table, a "Field trends" section (pure-CSS bar chart + by-year/by-type stat strip + trend summary), per-paper cards with a live "My notes" comment box (auto-saved to `localStorage`, exportable as Markdown), and a sources-and-notes footer.</sub>
 
 ---
 
