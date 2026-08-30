@@ -1,6 +1,10 @@
 # literature-review
 
+**English** · [中文说明](README.zh.md)
+
 A [Claude Code](https://claude.com/claude-code) **skill** that turns a research topic into a rigorous, document-style HTML literature review.
+
+Ships in two editions that are feature-identical: `en/` (English triggers, English scaffold labels) and `zh/` (Chinese triggers, Chinese scaffold labels, CJK-tuned typography). Install whichever matches how you write; either one still produces a review in whatever language you ask in.
 
 ### ▶ [**View the live demo report**](https://raw.githack.com/gaojie058/literature-review-skill/main/examples/iclr_benchmarks.html) &nbsp;·&nbsp; a survey of ICLR 2024–2026 benchmark papers
 
@@ -24,11 +28,20 @@ The whole point of the skill is **traceability**: every entry is checked, anythi
 
 ## Install
 
-Clone into your Claude Code skills directory so the folder is named `literature-review`:
+Clone the repo, then copy the edition you want into your Claude Code skills directory:
 
 ```bash
-git clone https://github.com/gaojie058/literature-review-skill.git ~/.claude/skills/literature-review
+git clone https://github.com/gaojie058/literature-review-skill.git
+cd literature-review-skill
+
+# English edition
+cp -r en ~/.claude/skills/literature-review
+
+# Chinese edition (中文版), installable alongside the English one
+cp -r zh ~/.claude/skills/literature-review-zh
 ```
+
+The two skills declare different `name` fields (`literature-review` and `literature-review-zh`), so installing both is fine; Claude picks whichever the trigger phrases match.
 
 Then in Claude Code just ask for a literature review, e.g.:
 
@@ -41,13 +54,23 @@ Claude will load the skill automatically (it triggers on phrases like *literatur
 ## Repository layout
 
 ```
-SKILL.md                        # skill definition: triggers, workflow, rigor principles
-references/
-  template.html                 # the HTML design skeleton (style tokens + components)
-  search-and-verify.md          # search query patterns + venue/year verification recipes
+en/                             # English edition of the skill
+  SKILL.md                      # skill definition: triggers, workflow, rigor principles
+  references/
+    template.html               # the HTML design skeleton (style tokens + components)
+    search-and-verify.md        # search query patterns + venue/year verification recipes
+zh/                             # 中文版, same structure, Chinese labels + CJK typography
+  SKILL.md
+  references/
+    template.html
+    search-and-verify.md
 examples/
   iclr_benchmarks.html          # a finished example review
+docs/
+  preview.gif                   # scrolling preview used in this README
 ```
+
+The two editions are kept in sync by hand: a change to the template, the verification playbook, or the workflow should land in both `en/` and `zh/`.
 
 ## How it works (skill workflow)
 
@@ -57,7 +80,7 @@ examples/
 4. **Compose** — fill the template: title block → TOC → quick-look table → field trends → per-year/theme cards → honesty footer.
 5. **Deliver** — save and open the HTML; state verified-vs-unverified, scope, and that arXiv IDs are preprints.
 
-See [`SKILL.md`](SKILL.md) for the full instructions and [`references/search-and-verify.md`](references/search-and-verify.md) for the verification playbook.
+See [`en/SKILL.md`](en/SKILL.md) for the full instructions and [`en/references/search-and-verify.md`](en/references/search-and-verify.md) for the verification playbook. The Chinese equivalents are [`zh/SKILL.md`](zh/SKILL.md) and [`zh/references/search-and-verify.md`](zh/references/search-and-verify.md).
 
 ## License
 

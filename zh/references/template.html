@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<!--
+  文献综述模板（Nature 风格，文档形式）
+  ----------------------------------------------------------------
+  怎么用：
+   1. 把整个文件复制过去，把标题区文字、目录链接、速览表格行、
+      趋势小节和论文卡片替换成核实过的内容。
+   2. 除非用户要求改风格，否则 <style> 块原样保留。
+   3. 一篇论文一个 <div class="card">，每个都给一个和目录链接对应的 id。
+   4. 标签：类名 "oral"（Oral）、"spot"（Spotlight）、不加类名（Poster）、
+      "cat"（类别 / 方向标签）。
+   5. 趋势小节是可选的，但条目超过约 8 条时推荐加：一个纯 CSS 条形图
+      （各方向的数量）加一条统计带（按年份 / 按 type）再加一段简短的趋势总结。
+      条宽 = 当前数量 / 最大数量 * 约 88%。
+      所有数字必须和卡片对得上，增删条目后要重数一遍。
+   6. 页脚必须带诚实声明（哪些核实过、哪些没有，arXiv 是预印本）。
+   7. 语言：下面的骨架标签已经是中文，`lang` 也已设为 zh-CN。如果用户要英文
+      输出，把这些静态标签（目录 / 引言 / 速览表格 / 领域趋势 / 来源）连同 `lang` 一起换回去。
+  设计：标题和 UI 用 Helvetica 无衬线，正文用 Georgia 衬线，中文回落到苹方 / 宋体；
+        黑白配 Nature 蓝（#0b63c4）链接；三线表。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}}</title>
+<style>
+  :root{
+    --ink:#0a0a0a; --body:#222; --muted:#6c6c6c; --line:#e2e2e2; --rule:#111; --bg:#ffffff;
+    --link:#0b63c4; --link-soft:#eaf1fb;
+    --tag:#f2f3f5; --tag-ink:#3a4654;
+    --green:#0a7a47; --green-soft:#e7f2ec;
+    --oral:#b3261e; --oral-soft:#fdecea;
+    --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+    --serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC",serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; background:#f2f3f4; color:var(--body); font-family:var(--serif); line-height:1.78; font-size:17px}
+  .wrap{max-width:1080px; margin:0 auto; background:var(--bg); padding:0 40px; box-shadow:0 1px 4px rgba(0,0,0,.05)}
+  @media (max-width:900px){ .wrap{padding:0 22px} }
+  .topbar{height:6px; background:#000; margin:0 -40px}
+  @media (max-width:900px){ .topbar{margin:0 -22px} }
+
+  header.doc{border-bottom:2px solid var(--rule); padding:48px 0 30px; margin-bottom:8px}
+  .eyebrow{font-family:var(--sans); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#111; font-weight:700; margin-bottom:14px}
+  header.doc h1{font-family:var(--serif); font-size:36px; line-height:1.34; margin:0 0 14px; font-weight:600; color:var(--ink)}
+  header.doc .sub{font-size:18px; color:#444; margin:0; max-width:780px; line-height:1.6}
+  .meta-row{margin-top:22px; font-size:13px; color:var(--muted); font-family:var(--sans); display:flex; gap:24px; flex-wrap:wrap}
+  .meta-row b{color:#111; font-weight:700}
+
+  .layout{display:grid; grid-template-columns:226px 1fr; gap:48px; align-items:start; padding-top:28px}
+  nav.toc{position:sticky; top:24px; font-family:var(--sans); font-size:14px}
+  nav.toc h4{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:0 0 12px; font-weight:700}
+  nav.toc a{display:block; color:#222; text-decoration:none; padding:5px 0 5px 12px; border-left:2px solid var(--line); transition:.15s; line-height:1.45}
+  nav.toc a:hover{border-left-color:var(--link); color:var(--link)}
+  nav.toc a.sub{padding-left:26px; font-size:13px; color:var(--muted)}
+  main{min-width:0}
+
+  section{margin-bottom:52px; scroll-margin-top:24px}
+  h2.year{font-family:var(--sans); font-size:24px; margin:0 0 6px; padding-bottom:10px; border-bottom:2px solid var(--rule); display:flex; align-items:baseline; gap:14px; font-weight:700; color:var(--ink)}
+  h2.year .n{font-family:var(--sans); color:var(--muted); font-size:18px; font-weight:400}
+  .year-note{color:var(--muted); font-size:15px; margin:0 0 26px; font-family:var(--sans)}
+  .lead{font-size:17.5px; line-height:1.88; color:#2a2a2a}
+  .lead p{margin:0 0 14px}
+  .lead b{color:#111}
+
+  .card{background:#fff; border:1px solid var(--line); border-radius:4px; padding:22px 24px; margin-bottom:16px}
+  .card h3{font-family:var(--serif); margin:0 0 4px; font-size:19px; line-height:1.5; font-weight:600; color:var(--ink)}
+  .card .org{font-family:var(--sans); font-size:13px; color:var(--muted); margin:0 0 12px}
+  .card p.desc{margin:0 0 14px; font-size:15.5px; line-height:1.85; color:#2c2c2c}
+  .tags{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px}
+  .tag{font-family:var(--sans); font-size:11px; font-weight:700; letter-spacing:.03em; padding:2px 9px; border-radius:3px; background:var(--tag); color:var(--tag-ink); text-transform:uppercase}
+  .tag.oral{background:var(--oral-soft); color:var(--oral)}
+  .tag.spot{background:var(--green-soft); color:var(--green)}
+  .tag.cat{background:#fff; border:1px solid var(--line); color:var(--muted); text-transform:none; font-weight:400}
+  .links{display:flex; gap:8px; flex-wrap:wrap}
+  .links a{font-family:var(--sans); font-size:12.5px; text-decoration:none; color:var(--link); border:1px solid var(--link-soft); background:var(--link-soft); padding:4px 11px; border-radius:3px; transition:.15s}
+  .links a:hover{background:var(--link); color:#fff; border-color:var(--link)}
+
+  /* 可选的逐卡片笔记框，配套脚本在 <body> 末尾。
+     脚本会往每个 .card[id] 里注入一个右侧笔记面板，这几条规则负责它的样式。
+     笔记按卡片 id 存在 localStorage 里，所以刷新页面和新增条目后都还在。 */
+  .card{display:flex; gap:18px; align-items:stretch}
+  .card-main{flex:1 1 auto; min-width:0}
+  .card-note{flex:0 0 232px; display:flex; flex-direction:column; border-left:1px solid var(--line); padding-left:16px}
+  .card-note label{font-family:var(--sans); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:700; margin-bottom:8px}
+  .card-note textarea{flex:1 1 auto; min-height:118px; width:100%; resize:vertical; font-family:var(--serif); font-size:14px; line-height:1.7; color:#2c2c2c; border:1px solid var(--line); border-radius:4px; padding:10px 12px; background:#fffdf5}
+  .card-note textarea:focus{outline:none; border-color:var(--link); background:#fff}
+  .card-note .saved{font-family:var(--sans); font-size:10.5px; color:var(--green); margin-top:6px; min-height:13px; letter-spacing:.02em}
+  #note-export{position:fixed; right:20px; bottom:20px; z-index:50; font-family:var(--sans); font-size:13px; font-weight:700; color:#fff; background:#111; border:none; border-radius:24px; padding:11px 18px; cursor:pointer; box-shadow:0 2px 10px rgba(0,0,0,.22)}
+  #note-export:hover{background:var(--link)}
+  @media (max-width:820px){
+    .card{flex-direction:column; gap:14px}
+    .card-note{flex-basis:auto; border-left:none; border-top:1px solid var(--line); padding-left:0; padding-top:14px}
+  }
+  @media print{ #note-export{display:none} .card-note{break-inside:avoid} .card-note textarea{border:1px solid #bbb; background:#fff} }
+
+  table.index{width:100%; border-collapse:collapse; font-family:var(--sans); font-size:14px; margin-top:8px}
+  table.index th,table.index td{text-align:left; padding:9px 10px; vertical-align:top}
+  table.index th{font-size:12px; letter-spacing:.04em; color:#111; font-weight:700; border-top:2px solid var(--rule); border-bottom:1px solid var(--rule)}
+  table.index td{border-bottom:1px solid var(--line); color:#333}
+  table.index tr:last-child td{border-bottom:2px solid var(--rule)}
+  table.index td.nm{font-weight:700; white-space:nowrap; color:#111}
+  table.index td.yr{color:#555; white-space:nowrap}
+
+  /* 条形图（纯 CSS，领域趋势小节用） */
+  figure.chart{margin:6px 0 22px}
+  figure.chart figcaption{font-family:var(--sans); font-size:13px; color:#333; margin-bottom:16px; line-height:1.5}
+  figure.chart figcaption b{color:#111}
+  .bars{font-family:var(--sans); display:flex; flex-direction:column; gap:11px}
+  .bar-row{display:grid; grid-template-columns:210px 1fr; align-items:center; gap:14px}
+  .bar-label{font-size:13.5px; color:#222; text-align:right; line-height:1.3}
+  .bar-track{display:flex; align-items:center; gap:9px}
+  .bar-fill{height:22px; background:var(--link); border-radius:2px; min-width:3px; transition:width .4s}
+  .bar-val{font-size:13px; color:#444; font-weight:700}
+  .stat-strip{font-family:var(--sans); display:flex; gap:48px; flex-wrap:wrap; margin:8px 0 6px; font-size:13.5px}
+  .stat-strip .glabel{display:block; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-weight:700; margin-bottom:9px}
+  .stat-strip .seg{display:inline-flex; align-items:center; gap:6px; margin-right:16px; color:#222}
+  .swatch{width:11px; height:11px; border-radius:2px; display:inline-block}
+  @media (max-width:820px){ .bar-row{grid-template-columns:150px 1fr} }
+
+  .callout{font-family:var(--sans); background:#f7f8f9; border:1px solid var(--line); border-left:4px solid #111; border-radius:3px; padding:16px 20px; font-size:14.5px; color:#333; margin:0 0 26px; line-height:1.75}
+  .callout b{color:#111}
+
+  footer.doc{font-family:var(--sans); border-top:2px solid var(--rule); margin-top:30px; padding:26px 0 64px; font-size:13px; color:var(--muted)}
+  footer.doc a{color:var(--link); text-decoration:none}
+  footer.doc ul{padding-left:18px; line-height:1.9}
+  footer.doc b{color:#111}
+
+  @media (max-width:820px){
+    .layout{grid-template-columns:1fr}
+    nav.toc{position:static; margin-bottom:30px; border:1px solid var(--line); border-radius:4px; padding:18px; background:#fafafa}
+    header.doc h1{font-size:29px}
+  }
+  @media print{
+    body{background:#fff; font-size:12px} .wrap{box-shadow:none}
+    nav.toc{display:none}
+    .layout{grid-template-columns:1fr; gap:0}
+    .card{break-inside:avoid}
+    .links a{border:none; background:none; padding:0; color:#333}
+    .links a::after{content:" ↗"}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"></div>
+
+  <!-- ===== 标题区 ===== -->
+  <header class="doc">
+    <div class="eyebrow">{{题眉，例如 文献简报 · Benchmark}}</div>
+    <h1>{{TITLE}}</h1>
+    <p class="sub">{{一到两句话的范围说明：调研了什么、哪些会议和年份、每条包含什么}}</p>
+    <div class="meta-row">
+      <span><b>成文日期</b> {{DATE}}</span>
+      <span><b>会议范围</b> {{会议 + 年份}}</span>
+      <span><b>条目数</b> {{N}}</span>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- ===== 吸顶目录 ===== -->
+    <nav class="toc">
+      <h4>目录</h4>
+      <a href="#intro">引言</a>
+      <a href="#index">速览表格</a>
+      <a href="#trends">领域趋势</a>
+      <a href="#group1">{{分组 1，例如 ICLR 2025}}</a>
+      <a href="#a-example1" class="sub">{{论文简称}}</a>
+      <!-- 每篇论文一个 .sub 链接 -->
+      <a href="#sources">来源与说明</a>
+    </nav>
+
+    <main>
+
+      <!-- ===== 引言 ===== -->
+      <section id="intro">
+        <h2 class="year">引言</h2>
+        <div class="lead">
+          <p>{{为什么这个主题现在重要 + 文献主要分成哪几条线}}</p>
+        </div>
+        <div class="callout">
+          <b>范围：</b>{{筛选标准，包括哪些会议和年份、核实过的与被排除的、以及为什么}}
+        </div>
+      </section>
+
+      <!-- ===== 速览表格 ===== -->
+      <section id="index">
+        <h2 class="year">速览表格</h2>
+        <table class="index">
+          <thead><tr><th>名称</th><th>年份 / 类型</th><th>方向</th><th>一句话</th></tr></thead>
+          <tbody>
+            <tr><td class="nm">{{名称}}</td><td class="yr">{{2025 · Oral}}</td><td>{{方向}}</td><td>{{一句话}}</td></tr>
+            <!-- 每篇论文一行 -->
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ===== 领域趋势（可选；条目超过约 8 条时推荐） ===== -->
+      <!-- 每次改完卡片都要把数字重数一遍。条宽 = 当前数量 / 最大数量 * 约 88%。 -->
+      <section id="trends">
+        <h2 class="year">领域趋势</h2>
+        <p class="year-note">{{一句话：全部 {{N}} 条按方向的分布，以及体量怎么变化}}</p>
+
+        <figure class="chart">
+          <figcaption><b>图 1 | 条目按研究方向的分布（n = {{N}}）。</b>{{怎么归的类 + 一条观察}}</figcaption>
+          <div class="bars">
+            <div class="bar-row"><span class="bar-label">{{方向 A}}</span><div class="bar-track"><div class="bar-fill" style="width:88%"></div><span class="bar-val">{{countA}}</span></div></div>
+            <div class="bar-row"><span class="bar-label">{{方向 B}}</span><div class="bar-track"><div class="bar-fill" style="width:33%"></div><span class="bar-val">{{countB}}</span></div></div>
+            <!-- 每个方向一行，按数量从多到少 -->
+          </div>
+        </figure>
+
+        <div class="stat-strip">
+          <div>
+            <span class="glabel">按年份</span>
+            <span class="seg"><span class="swatch" style="background:var(--link)"></span>{{2024 · n}}</span>
+            <span class="seg"><span class="swatch" style="background:var(--link)"></span>{{2025 · n}}</span>
+          </div>
+          <div>
+            <span class="glabel">按 presentation type</span>
+            <span class="seg"><span class="swatch" style="background:var(--oral)"></span>Oral · {{n}}</span>
+            <span class="seg"><span class="swatch" style="background:var(--green)"></span>Spotlight · {{n}}</span>
+            <span class="seg"><span class="swatch" style="background:#9bb9dd"></span>Poster · {{n}}</span>
+          </div>
+        </div>
+
+        <div class="lead">
+          <p><b>总览。</b>{{一句话概括整体走向}}</p>
+          <p>① <b>{{趋势标题}}。</b>{{证据，点名具体的 benchmark}}</p>
+          <p>② <b>{{趋势标题}}。</b>{{证据}}</p>
+          <!-- 共 3 到 4 条 -->
+        </div>
+      </section>
+
+      <!-- ===== 分组小节（按年份或按主题） ===== -->
+      <section id="group1">
+        <h2 class="year"><span class="n">{{2025}}</span> {{分组标题}}</h2>
+        <p class="year-note">{{一句话概括这一组}}</p>
+
+        <!-- ----- 论文卡片（每篇重复一份） ----- -->
+        <div class="card" id="a-example1">
+          <h3>{{论文完整标题}}</h3>
+          <p class="org">{{机构 / 第一作者 et al.}}</p>
+          <div class="tags">
+            <span class="tag oral">Oral</span><!-- 或 "spot" Spotlight，或不加类名的 Poster -->
+            <span class="tag cat">{{类别}}</span>
+          </div>
+          <p class="desc">{{一段话，用圈外读者能懂的白话讲：它测什么、怎么测、主要结论是什么}}</p>
+          <div class="links">
+            <a href="{{OPENREVIEW_URL}}">OpenReview</a>
+            <a href="{{ARXIV_URL}}">arXiv {{id}}</a>
+            <a href="{{GITHUB_URL}}">GitHub</a>
+          </div>
+        </div>
+        <!-- ----- 卡片结束 ----- -->
+
+      </section>
+
+      <!-- ===== 页脚 · 来源与诚实声明（必须有） ===== -->
+      <footer class="doc" id="sources">
+        <p><b>来源与说明</b></p>
+        <p>本文档由网络检索整理而成。发表会议和 presentation type（Oral / Spotlight / Poster）均已对照 OpenReview 或会议官方页面核实。arXiv 编号为预印本，可能与正式发表版本有出入。{{列出所有未能完全核实 venue 或链接的条目，以及它们是怎么标出来的}}</p>
+        <ul>
+          <li>{{论文集 / 索引页 URL}}</li>
+          <li>每一条的原始链接都在卡片上的 OpenReview / arXiv / GitHub 按钮里</li>
+        </ul>
+        <p style="margin-top:18px">由 Claude Code 整理 · {{DATE}} · 仅供文献参考，引用前请查阅原文。</p>
+      </footer>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===== 可选的逐卡片笔记框（自包含，无外部依赖） =====
+     在每个 .card[id] 右侧加一个「我的笔记」文本框，自动存进 localStorage
+     （刷新页面不丢），右下角的悬浮按钮能把所有笔记导出成 Markdown。
+     只有用户想逐篇记想法时才保留这一块。
+     下面的 UI 文案已经是中文；换成别的语言时，四个文案（按钮、标题、
+     占位符、空笔记提示）和导出的标题都要跟着改。localStorage 是按浏览器存的，
+     记得告诉用户想带走笔记就用导出。 -->
+<button id="note-export" type="button">导出我的笔记 ↧</button>
+<script>
+(function(){
+  var PREFIX = 'litrev-note:';                 // 每份文档换一个前缀，避免不同综述的笔记互相覆盖
+  document.querySelectorAll('.card[id]').forEach(function(card){
+    var key = PREFIX + card.id;
+    var main = document.createElement('div');
+    main.className = 'card-main';
+    while(card.firstChild){ main.appendChild(card.firstChild); }
+    card.appendChild(main);
+    var note = document.createElement('aside');
+    note.className = 'card-note';
+    var label = document.createElement('label');
+    label.textContent = '我的笔记';             // UI 文案
+    var ta = document.createElement('textarea');
+    ta.setAttribute('aria-label', '我的笔记');
+    ta.placeholder = '随手记下你对这篇论文的想法…';  // UI 文案
+    try { ta.value = localStorage.getItem(key) || ''; } catch(e){}
+    var status = document.createElement('div');
+    status.className = 'saved';
+    var timer;
+    ta.addEventListener('input', function(){
+      try { localStorage.setItem(key, ta.value); } catch(e){}
+      status.textContent = '已保存';             // UI 文案
+      clearTimeout(timer);
+      timer = setTimeout(function(){ status.textContent = ''; }, 1200);
+    });
+    note.appendChild(label); note.appendChild(ta); note.appendChild(status);
+    card.appendChild(note);
+  });
+  document.getElementById('note-export').addEventListener('click', function(){
+    var out = ['# 我的阅读笔记', ''];       // 导出标题
+    var n = 0;
+    document.querySelectorAll('.card[id]').forEach(function(card){
+      var v = '';
+      try { v = localStorage.getItem(PREFIX + card.id) || ''; } catch(e){}
+      if(v && v.trim()){
+        n++;
+        var h3 = card.querySelector('h3'); var org = card.querySelector('.org');
+        out.push('## ' + (h3 ? h3.textContent.trim() : card.id));
+        if(org){ out.push('*' + org.textContent.trim() + '*'); }
+        out.push('', v.trim(), '');
+      }
+    });
+    if(n === 0){ alert('还没有笔记，先在某张卡片里写点想法吧。'); return; }  // UI 文案
+    var blob = new Blob([out.join('\n')], {type: 'text/markdown;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '阅读笔记.md';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+})();
+</script>
+</body>
+</html>
